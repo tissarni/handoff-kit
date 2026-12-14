@@ -27,8 +27,11 @@ set -uo pipefail
 # ambient environment. launch()/orch() already run under `env -i` and are immune, but a
 # plain `git` command run directly by a case (e.g. sandbox_init's own setup push) is
 # not — it would hit the real pre-push hook and refuse. Strip them here, once, for the
-# whole harness process.
+# whole harness process. Git must also never ask a question on a terminal: from a shell,
+# a fetch against a fixture's https remote would wait for a username, so the suite would
+# hang where a run with no terminal fails at once and passes.
 unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0 GIT_CONFIG_PARAMETERS HANDOFF_HARNESS HANDOFF_MODEL
+export GIT_TERMINAL_PROMPT=0
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FAKES_DIR="$REPO_ROOT/tests/fakes"
@@ -148,6 +151,7 @@ _sbx_env() {
   case "${OSTYPE:-}" in darwin*) sys="/opt/homebrew/bin:$sys" ;; esac
   SBX_ENV=(
     "PATH=${SBX_PATH:-$SANDBOX/bin:$sys}"
+    "GIT_TERMINAL_PROMPT=0"
     "HOME=$SANDBOX/home"
     "VAULT=$SANDBOX/vault"
     "HANDOFF_DEFAULTS=02-projects/_templates/handoff-defaults.yml"

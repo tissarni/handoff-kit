@@ -9,8 +9,9 @@ notes repo that holds those briefs and plans, named by `~/.config/handoff/config
 ## Checks
 
 - `bash tests/run.sh 2>&1 | tail -n 40` runs every case in a sandbox (its own `HOME` and
-  `PATH`, fake `claude`, `gh`, `glab`, `curl`, `systemctl` and `launchctl`). It takes about four minutes
-  and ends `N passed, 0 failed`. `bash tests/run.sh <case>…` runs some of them.
+  `PATH`, fake `claude`, `gh`, `glab`, `curl`, `systemctl` and `launchctl`). It takes about nine minutes
+  and ends `N passed, 0 failed`. The suite gives the same result from a shell as from a
+  session, because the sandbox sets `GIT_TERMINAL_PROMPT=0`. `bash tests/run.sh <case>…` runs some of them.
 - `bash -n` on every script you touch.
 - A change of behaviour comes with a case that fails without it. Show that it does: copy
   the old scripts into a directory and run the case with `HANDOFF_SCRIPTS_DIR` set to it.

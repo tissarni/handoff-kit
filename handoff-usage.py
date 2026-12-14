@@ -23,17 +23,18 @@ import os
 import sys
 from datetime import datetime
 
-# USD per million tokens.
+# USD per million tokens, list prices read on 2026-12-08.
 PRICES = {
-    'opus':   {'input': 5,  'cache_write_1h': 10, 'cache_write_5m': 6.25, 'cache_read': 0.50, 'output': 25},
-    'sonnet': {'input': 3,  'cache_write_1h': 6,  'cache_write_5m': 3.75, 'cache_read': 0.30, 'output': 15},
+    'fable':  {'input': 8,  'cache_write_1h': 16, 'cache_write_5m': 10,   'cache_read': 0.20, 'output': 40},
+    'opus':   {'input': 4,  'cache_write_1h': 8,  'cache_write_5m': 5,    'cache_read': 0.20, 'output': 20},
+    'sonnet': {'input': 2,  'cache_write_1h': 4,  'cache_write_5m': 2.5,  'cache_read': 0.10, 'output': 10},
     'haiku':  {'input': 1,  'cache_write_1h': 2,  'cache_write_5m': 1.25, 'cache_read': 0.10, 'output': 5},
 }
 
 
 def price_family(model):
     m = (model or '').lower()
-    for fam in ('opus', 'sonnet', 'haiku'):
+    for fam in ('fable', 'opus', 'sonnet', 'haiku'):
         if fam in m:
             return fam
     return None

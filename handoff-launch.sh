@@ -1447,10 +1447,11 @@ def run(cmd, env):
     t0 = time.monotonic()
     try:
         # timeout(1) kills the command's whole process group; the outer timeout only
-        # stops a child that keeps the pipe open after that.
+        # stops a child that keeps the pipe open after that. The command gets its own session,
+        # so it has no controlling terminal and cannot wait on a question asked there.
         p = subprocess.run(['timeout', '-k', '10', str(timeout_s), 'bash', '-c', cmd], cwd=repo, env=env,
                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           timeout=timeout_s + 30)
+                           timeout=timeout_s + 30, start_new_session=True)
         rc, data = p.returncode, p.stdout
     except subprocess.TimeoutExpired as e:
         rc, data = 124, e.stdout or b''

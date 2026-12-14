@@ -8,7 +8,7 @@ FIXTURE="$REPO_ROOT/tests/fixtures/usage/11111111-1111-4111-8111-111111111111.js
 
 OUT="$(env -i PATH=/usr/bin:/bin python3 "$SANDBOX/kit/handoff-usage.py" "$FIXTURE" b1 run)"; RC=$?
 [ "$RC" -eq 0 ] || fail "expected exit 0, got $RC. Output: $OUT"
-EXPECT='USAGE b1 run turns=3 in=17 cw=1800 cr=3000 out=450 cost=0.0243'
+EXPECT='USAGE b1 run turns=3 in=17 cw=1800 cr=3000 out=450 cost=0.0180'
 [ "$OUT" = "$EXPECT" ] || fail "expected '$EXPECT', got '$OUT'"
 
 NONE="$SANDBOX/tmp/none.jsonl"

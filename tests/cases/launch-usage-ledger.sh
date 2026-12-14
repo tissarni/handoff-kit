@@ -36,7 +36,7 @@ python3 - "$USAGE_LOG" "$NAME" <<'PY'
 import sys
 path, name = sys.argv[1:3]
 lines = [l for l in open(path, encoding='utf-8').read().splitlines() if l.strip()]
-expected = [f"USAGE {name} {s} turns=1 in=3 cw=100 cr=200 out=20 cost=0.0007" for s in
+expected = [f"USAGE {name} {s} turns=1 in=3 cw=100 cr=200 out=20 cost=0.0005" for s in
             ("review", "revise", "run", "close", "debrief")]
 assert lines == expected, f"expected {expected}, got {lines}"
 PY

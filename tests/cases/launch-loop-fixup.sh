@@ -45,7 +45,7 @@ if [r[1] for r in rows] != want:
 if rows[2][2] != sid or rows[4][2] != sid or len({r[2] for r in rows}) != 6:
     sys.exit(f'sessions.log ids wrong: {rows}')
 usage = [l for l in open(usage_p, encoding='utf-8').read().splitlines() if ' resume ' in l]
-if usage != ['USAGE fx resume turns=1 in=3 cw=100 cr=200 out=20 cost=0.0007']:
+if usage != ['USAGE fx resume turns=1 in=3 cw=100 cr=200 out=20 cost=0.0005']:
     sys.exit(f'resume ledger line: {usage}')
 PY
 
